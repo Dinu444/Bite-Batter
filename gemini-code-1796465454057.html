@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bite &amp; Batter — Artisan Cookie &amp; Dessert Bakery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D9893B',
+        'on-primary': '#141211',
+        'secondary': '#B8733A',
+        'on-secondary': '#141211',
+        'surface': '#141211',
+        'surface-soft': '#1C1917',
+        'surface-card': '#221F1C',
+        'surface-elevated': '#2A2521',
+        'on-surface': '#FDF3E7',
+        'on-surface-muted': '#A89E93',
+        'outline': '#3D342D',
+        'outline-copper': '#8A5A32',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '56px',
+        'section-lg': '96px',
+        'page-margin': '20px',
+        'page-margin-lg': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '2.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1.5px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '300' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'tooltip-enter': '180ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'tooltip-enter': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tooltip-enter': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Playfair+Display:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .flour-dust {
+      background-image:
+        radial-gradient(circle at 18% 64%, rgba(253, 243, 231, 0.05) 0%, transparent 28%),
+        radial-gradient(circle at 65% 22%, rgba(253, 243, 231, 0.04) 0%, transparent 32%),
+        radial-gradient(circle at 48% 82%, rgba(217, 137, 59, 0.06) 0%, transparent 38%);
+    }
+    .wordmark-outline {
+      -webkit-text-stroke: 1px #D9893B;
+      color: transparent;
+    }
+    .product-shadow {
+      box-shadow: 0 18px 32px -10px rgba(10, 8, 7, 0.85);
+    }
+
+    /* Full-screen dark gray brown (#2c261a) intro with pure vector cookie animation */
+    #intro-overlay {
+      background-color: #2c261a;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+    }
+    #intro-overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #intro-cookie-stage {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    #intro-cookie-stage.hidden-stage {
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+    }
+
+    @keyframes cookieChomp {
+      0% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(0.92) rotate(-5deg); }
+      70% { transform: scale(1.03) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .cookie-chomp {
+      animation: cookieChomp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Three separate wordmark parts positioned behind the cookie (z-15), then gliding into header (z-70) */
+    .flying-brand-word {
+      position: fixed;
+      top: 0;
+      left: 0;
+      margin: 0;
+      padding: 0;
+      line-height: 1;
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      z-index: 55;
+    }
+    .flying-brand-word.gliding-to-header {
+      z-index: 70;
+    }
+
+    /* Hero section background holder for bread1.png */
+    .hero-bg-holder {
+      background-color: #141211;
+    }
+    .hero-left-scrim {
+      background: linear-gradient(
+        90deg,
+        rgba(20, 18, 17, 0.82) 0%,
+        rgba(20, 18, 17, 0.45) 48%,
+        rgba(20, 18, 17, 0.05) 100%
+      );
+    }
+    .hero-text-shadow {
+      text-shadow: 0 2px 18px rgba(10, 8, 7, 0.85);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- 0. PURE ANIMATED COOKIE BITING INTRO OVERLAY (#2c261a DARK GRAY BROWN) -->
+  <div id="intro-overlay" class="fixed inset-0 z-50 flex items-center justify-center" aria-hidden="true">
+    <div id="intro-cookie-stage" class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+
+      <!-- Anchor right behind the center of the cookie where Bite / & / Batter appear -->
+      <div id="intro-caption-anchor" class="absolute inset-0 flex flex-col items-center justify-center opacity-0 pointer-events-none select-none">
+        <span>Bite</span>
+        <span>&amp;</span>
+        <span>Batter</span>
+      </div>
+
+      <!-- Animated Vector Artisan Chocolate Chip Cookie (sits above text z-20 so bites uncover the text behind it) -->
+      <svg id="animated-cookie-svg" viewBox="0 0 260 260" class="relative z-20 w-60 h-60 sm:w-68 sm:h-68 overflow-visible drop-shadow-[0_22px_28px_rgba(12,9,6,0.65)]">
+        <defs>
+          <!-- Warm baked cookie dough gradient -->
+          <radialGradient id="cookieDoughGrad" cx="38%" cy="34%" r="65%">
+            <stop offset="0%" stop-color="#E49B4E" />
+            <stop offset="55%" stop-color="#C87A32" />
+            <stop offset="88%" stop-color="#9A5520" />
+            <stop offset="100%" stop-color="#763D14" />
+          </radialGradient>
+
+          <!-- Subtle golden rim highlight -->
+          <radialGradient id="cookieRimGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="78%" stop-color="#000000" stop-opacity="0" />
+            <stop offset="100%" stop-color="#3E1E08" stop-opacity="0.45" />
+          </radialGradient>
+
+          <!-- Bite mask: white = visible cookie, black (#2c261a/black) = eaten bite holes -->
+          <mask id="cookie-bite-mask">
+            <rect x="0" y="0" width="260" height="260" fill="white" />
+            <!-- Bite 1 (top-right scalloped teeth marks) -->
+            <g id="bite-group-1" opacity="0">
+              <circle cx="192" cy="70" r="34" fill="black" />
+              <circle cx="168" cy="54" r="22" fill="black" />
+              <circle cx="206" cy="96" r="24" fill="black" />
+              <circle cx="176" cy="84" r="20" fill="black" />
+            </g>
+            <!-- Bite 2 (bottom-left scalloped teeth marks) -->
+            <g id="bite-group-2" opacity="0">
+              <circle cx="68" cy="186" r="38" fill="black" />
+              <circle cx="52" cy="158" r="24" fill="black" />
+              <circle cx="96" cy="204" r="25" fill="black" />
+              <circle cx="82" cy="172" r="22" fill="black" />
+            </g>
+            <!-- Bite 3 (center-left & lower-right deep chomp revealing text behind) -->
+            <g id="bite-group-3" opacity="0">
+              <circle cx="122" cy="118" r="44" fill="black" />
+              <circle cx="90" cy="102" r="30" fill="black" />
+              <circle cx="152" cy="144" r="36" fill="black" />
+              <circle cx="116" cy="154" r="32" fill="black" />
+            </g>
+            <!-- Bite 4 (final bite clears remaining cookie) -->
+            <g id="bite-group-4" opacity="0">
+              <circle cx="130" cy="130" r="140" fill="black" />
+            </g>
+          </mask>
+        </defs>
+
+        <!-- Masked Cookie Body -->
+        <g mask="url(#cookie-bite-mask)">
+          <!-- Organic hand-shaped cookie silhouette -->
+          <path
+            d="M130,24 C156,23 182,34 202,52 C222,70 235,96 236,125 C237,154 225,184 205,205 C185,225 157,236 128,236 C99,236 71,224 52,203 C33,182 23,154 24,126 C25,98 37,71 57,52 C77,33 104,25 130,24 Z"
+            fill="url(#cookieDoughGrad)"
+          />
+          <path
+            d="M130,24 C156,23 182,34 202,52 C222,70 235,96 236,125 C237,154 225,184 205,205 C185,225 157,236 128,236 C99,236 71,224 52,203 C33,182 23,154 24,126 C25,98 37,71 57,52 C77,33 104,25 130,24 Z"
+            fill="url(#cookieRimGrad)"
+          />
+
+          <!-- Baked crackle texture lines -->
+          <path d="M74,78 Q94,88 106,74" stroke="#854416" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.55" />
+          <path d="M148,176 Q166,164 184,178" stroke="#854416" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.5" />
+          <path d="M98,136 Q116,144 132,130" stroke="#854416" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.45" />
+          <path d="M134,64 Q148,76 164,68" stroke="#F3B875" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" />
+
+          <!-- Hand-chopped 70% Dark Chocolate Chunks -->
+          <path d="M84,62 L103,56 L109,72 L91,79 Z" fill="#2A160E" />
+          <path d="M87,64 L101,59 L104,67 L90,71 Z" fill="#4A291B" opacity="0.65" />
+
+          <path d="M154,66 L176,62 L180,82 L159,86 Z" fill="#26130C" />
+          <path d="M118,96 L138,90 L144,108 L122,113 Z" fill="#2D1810" />
+          <path d="M121,98 L135,94 L138,101 L124,104 Z" fill="#522E1F" opacity="0.6" />
+
+          <path d="M62,114 L82,108 L86,128 L65,132 Z" fill="#25120B" />
+          <path d="M172,116 L195,112 L198,133 L175,136 Z" fill="#2A160E" />
+          <path d="M175,118 L191,115 L193,123 L177,125 Z" fill="#4E2B1C" opacity="0.6" />
+
+          <path d="M96,156 L118,150 L123,170 L100,175 Z" fill="#25120B" />
+          <path d="M144,162 L166,158 L170,178 L147,182 Z" fill="#2B160E" />
+          <path d="M116,194 L136,190 L140,208 L119,211 Z" fill="#26130C" />
+
+          <!-- Flaky Maldon Sea Salt Crystals -->
+          <polygon points="114,76 120,74 122,80 116,82" fill="#FDF3E7" opacity="0.82" />
+          <polygon points="154,104 160,102 161,108 155,109" fill="#FDF3E7" opacity="0.78" />
+          <polygon points="86,142 92,140 93,146 87,147" fill="#FDF3E7" opacity="0.8" />
+          <polygon points="164,146 170,144 171,150 165,151" fill="#FDF3E7" opacity="0.75" />
+        </g>
+
+        <!-- Dynamic Flying Crumbs Layer -->
+        <g id="cookie-crumbs-layer"></g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- THREE SEPARATE PARTS BEHIND THE COOKIE IN 3 LINES -> GLIDES INTO ONE HORIZONTAL LINE IN THE HEADER -->
+  <span id="fly-bite" class="flying-brand-word font-headline font-semibold text-[#FDF3E7] tracking-wide hidden" aria-hidden="true">Bite</span>
+  <span id="fly-amp" class="flying-brand-word font-headline italic font-normal text-[#D9893B] hidden" aria-hidden="true">&amp;</span>
+  <span id="fly-batter" class="flying-brand-word font-headline font-semibold text-[#FDF3E7] tracking-wide hidden" aria-hidden="true">Batter</span>
+
+  <!-- YOUTUBE VIDEO MODAL ("See how we make it") -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" role="dialog" aria-modal="true" aria-label="How we make our cookies">
+    <div class="relative w-full max-w-4xl rounded-xl overflow-hidden border border-outline-copper bg-surface-card shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-outline">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-primary text-body-lg">bakery_dining</span>
+          <span class="font-headline text-title-md text-on-surface">Inside the Kitchen — Small-Batch Brown Butter Cookies</span>
+        </div>
+        <button id="close-video-modal" type="button" aria-label="Close video" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline hover:border-primary text-on-surface hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-body-lg">close</span>
+        </button>
+      </div>
+      <div class="aspect-video w-full bg-black">
+        <iframe
+          id="youtube-iframe"
+          class="w-full h-full"
+          src=""
+          title="Artisan Bakery Cookie Making Process"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. FLOATING SEE-THROUGH HEADER (~30% OPACITY, WIDE SPAN) -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 lg:px-10 pointer-events-none">
+    <div class="w-full max-w-[1680px] mx-auto px-6 lg:px-8 h-16 rounded-full bg-[#141211]/30 backdrop-blur-md border border-on-surface/15 shadow-lg flex items-center justify-between gap-gutter-lg pointer-events-auto">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="#hero" class="flex items-center gap-3 group">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-copper bg-surface/40 text-primary">
+            <span class="material-symbols-outlined text-body-lg">bakery_dining</span>
+          </span>
+          <span id="nav-brand-target" class="font-headline font-semibold text-headline-sm text-on-surface tracking-wide inline-flex flex-row items-baseline whitespace-nowrap opacity-0 transition-opacity duration-300">
+            <span id="nav-word-bite">Bite</span>
+            <span id="nav-word-amp" class="italic font-normal text-primary mx-1.5">&amp;</span>
+            <span id="nav-word-batter">Batter</span>
+          </span>
+        </a>
+        <a href="tel:+12125550194" class="hidden lg:inline-flex items-center gap-2 font-body text-body-sm text-on-surface/85 hover:text-primary transition-colors duration-state-change tabular-nums">
+          <span class="material-symbols-outlined text-primary text-body-md">call</span>
+          <span>+1 (212) 555-0194</span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="#favourites" class="font-body text-label-md text-on-surface/85 hover:text-primary uppercase transition-colors duration-state-change">Our Bakes</a>
+        <a href="#story" class="font-body text-label-md text-on-surface/85 hover:text-primary uppercase transition-colors duration-state-change">Our Story</a>
+        <a href="#craft" class="font-body text-label-md text-on-surface/85 hover:text-primary uppercase transition-colors duration-state-change">The Craft</a>
+        <a href="#visit" class="font-body text-label-md text-on-surface/85 hover:text-primary uppercase transition-colors duration-state-change">Visit</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md">
+        <a href="#visit" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-2 font-body text-label-md hover:bg-secondary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Visit Us</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="min-h-[1024px] w-full overflow-x-hidden">
+    <main>
+
+      <!-- 2. HERO SECTION WITH BREAD1.PNG AS FULL-BLEED BACKGROUND -->
+      <section id="hero" class="relative hero-bg-holder border-b border-outline min-h-screen flex items-center overflow-hidden">
+        <img
+          src="bread1.png"
+          alt="Artisan freshly baked bread and cookies"
+          class="absolute inset-0 w-full h-full object-cover object-center z-0"
+        >
+        <div class="absolute inset-0 hero-left-scrim z-0 pointer-events-none"></div>
+
+        <!-- Hero Text Fixed Directly on the Image -->
+        <div class="relative z-10 w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 pt-32 pb-20">
+          <div class="max-w-xl flex flex-col items-start gap-gutter-lg hero-text-shadow">
+            <div class="inline-flex items-center gap-2 font-body text-label-sm text-primary uppercase">
+              <span class="material-symbols-outlined text-body-md">location_on</span>
+              <span data-design-text-token="label-sm">West Village · 214 Bleecker St</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface uppercase text-balance">
+              BAKED SMALL. MADE TO BE SHARED.
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface/90 max-w-prose text-pretty">
+              Cultured brown butter, single-origin 70% dark chocolate, and a 48-hour cold rest—pulled warm from our deck oven every evening.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-2">
+              <a href="#visit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-7 py-3 font-body text-label-lg hover:bg-secondary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Visit the Shop</span>
+              </a>
+
+              <button id="open-video-btn" type="button" class="inline-flex items-center gap-3 group text-on-surface hover:text-primary transition-colors duration-state-change">
+                <span data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-outline-copper bg-surface/50 backdrop-blur-sm text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg">play_arrow</span>
+                </span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">See how we make it</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 pt-4 border-t border-on-surface/20 w-full max-w-md font-body text-body-sm text-on-surface/85">
+              <span class="material-symbols-outlined text-primary text-body-md">schedule</span>
+              <span>Weekend pre-orders close Friday 6pm</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CUSTOMER FAVOURITES (EXTENDED WIDTH + MIDNIGHT BOX IN GIFT BOXES) -->
+      <section id="favourites" class="py-section-lg bg-surface flour-dust border-b border-outline">
+        <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12">
+
+          <div class="text-center mb-16">
+            <h2 class="font-headline text-headline-lg text-primary uppercase mb-3">Customer Favourites</h2>
+            <p class="font-body text-body-md text-on-surface-muted max-w-lg mx-auto">
+              Small-batch bakes pulled warm throughout the day. Hover the info mark on any bake for full kitchen notes.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- Left Vertical Filter List -->
+            <aside class="col-span-12 lg:col-span-2 flex flex-col gap-gutter-md pt-2">
+              <span class="font-body text-label-sm text-on-surface-muted uppercase mb-1">Categories</span>
+              <button type="button" data-filter="all" class="filter-btn text-left font-headline text-title-md text-primary border-b border-primary pb-2 transition-colors duration-state-change">Daily bakes</button>
+              <button type="button" data-filter="cookies" class="filter-btn text-left font-headline text-title-md text-on-surface-muted hover:text-on-surface border-b border-transparent pb-2 transition-colors duration-state-change">Cookies</button>
+              <button type="button" data-filter="desserts" class="filter-btn text-left font-headline text-title-md text-on-surface-muted hover:text-on-surface border-b border-transparent pb-2 transition-colors duration-state-change">Desserts</button>
+              <button type="button" data-filter="boxes" class="filter-btn text-left font-headline text-title-md text-on-surface-muted hover:text-on-surface border-b border-transparent pb-2 transition-colors duration-state-change">Gift boxes</button>
+            </aside>
+
+            <!-- Product Cards Grid (Includes The Midnight Box under Gift boxes & Daily bakes) -->
+            <div class="col-span-12 lg:col-span-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 items-stretch">
+
+              <!-- Card 1: Double Chocolate -->
+              <article data-category="cookies" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 hover:border-outline-copper transition-colors duration-state-change h-full">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="absolute -top-3 -left-3 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full border border-primary bg-surface text-primary font-body text-label-sm uppercase">
+                  <span data-design-text-token="label-sm">Hot</span>
+                </span>
+
+                <header class="flex items-center justify-between gap-2 pl-4">
+                  <span class="font-body text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">$5.00</span>
+                  <div class="flex items-center gap-2">
+                    <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">110g</span>
+                    <div class="relative group/tip">
+                      <button type="button" aria-label="Double Chocolate ingredients" class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-outline-copper text-on-surface-muted hover:text-primary font-body text-label-sm">i</button>
+                      <div role="tooltip" class="hidden group-hover/tip:block group-focus-within/tip:block absolute right-0 top-7 z-30 w-48 rounded-md bg-surface-soft/95 backdrop-blur-md border border-outline-copper p-3 text-on-surface font-body text-body-sm">
+                        70% Valrhona dark chocolate, Dutch-process cocoa, cultured butter, Maldon sea salt.
+                      </div>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="aspect-square w-full overflow-hidden rounded-md bg-surface-soft product-shadow">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNgfhFHRrW0E9KCQpNAJIWIsW9zcVvAa1p8i4NznVdHPPvv7DrOc5p4MX1FJm-AFwlb7pWV7vE_X_b8iwDq6_1F_Pk_uRsBy0o2_1i7AkWXH87RNm6SESmgj6qzk8lBUcqcRli-jj4V2LV2wcqQNAVcqaT4fwwf-0ycfc9SAAdRF1hGnZAX6bqleI9twDqoajv7_JRi_j576wx0mx53VOew4O8XgWCsH9wcdtR9MmOZFU7xFpjmrGXdHQ" alt="Double Chocolate cookie" class="w-full h-full object-cover">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Double Chocolate</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted">70% dark cocoa &amp; sea salt</span>
+                </div>
+              </article>
+
+              <!-- Card 2: Brown Butter Sea Salt -->
+              <article data-category="cookies" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 hover:border-outline-copper transition-colors duration-state-change h-full">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="absolute -top-3 -left-3 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full border border-primary bg-surface text-primary font-body text-label-sm uppercase">
+                  <span data-design-text-token="label-sm">New</span>
+                </span>
+
+                <header class="flex items-center justify-between gap-2 pl-4">
+                  <span class="font-body text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">$4.50</span>
+                  <div class="flex items-center gap-2">
+                    <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">95g</span>
+                    <div class="relative group/tip">
+                      <button type="button" aria-label="Brown Butter Sea Salt ingredients" class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-outline-copper text-on-surface-muted hover:text-primary font-body text-label-sm">i</button>
+                      <div role="tooltip" class="hidden group-hover/tip:block group-focus-within/tip:block absolute right-0 top-7 z-30 w-48 rounded-md bg-surface-soft/95 backdrop-blur-md border border-outline-copper p-3 text-on-surface font-body text-body-sm">
+                        Toasted brown butter, muscovado sugar, dark chocolate feves, flaky sea salt.
+                      </div>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="aspect-square w-full overflow-hidden rounded-md bg-surface-soft product-shadow">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYNQksDCJN9yrPAwnvKa1SzQUU37UDOTvOyx54PuSBnQ0orzZC43kPxjvXPLg_6IfoibZkDrEe7p_Nh1TS2IqganFQvkD4nqsLfO37yOs_LuFq3v3nomACYcMr3fPYY4XK0uESZgP0q5ZCDW5hrypQeIPDp_FnbWBqaFWNGw7k7ssuhm8DjwVgrM3u7uH2inmnMaao86F9pBJKYJI6J5jnfBuYD5iWFsmEuzccgBbQaAV7eGWToyWvCjV-xQ" alt="Brown Butter Sea Salt cookie" class="w-full h-full object-cover">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Brown Butter Sea Salt</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted">Warm all day</span>
+                </div>
+              </article>
+
+              <!-- Card 3: Pistachio Rose -->
+              <article data-category="cookies" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 hover:border-outline-copper transition-colors duration-state-change h-full">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-body text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">$5.25</span>
+                  <div class="flex items-center gap-2">
+                    <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">95g</span>
+                    <div class="relative group/tip">
+                      <button type="button" aria-label="Pistachio Rose ingredients" class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-outline-copper text-on-surface-muted hover:text-primary font-body text-label-sm">i</button>
+                      <div role="tooltip" class="hidden group-hover/tip:block group-focus-within/tip:block absolute right-0 top-7 z-30 w-48 rounded-md bg-surface-soft/95 backdrop-blur-md border border-outline-copper p-3 text-on-surface font-body text-body-sm">
+                        Bronte pistachio praline, organic Damascus rosewater, roasted pistachio crumble.
+                      </div>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="aspect-square w-full overflow-hidden rounded-md bg-surface-soft product-shadow">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDJtaqhbw0Am1AXiX9-TMPJivDuh7hjl5d8Ziug0njZGQwdMzUZ-gj17cuzBgrJLj2q-VgyBcw29DhjssmlRwFRcsCVEXiP-gIDPopXmTyns6xG6P8LnS4fH3zP1Rq4xAjeI0iFXBg2tmrqrdOn5IOsRAzvrVBUm_LQq8pLQNa-o1fNNpiqVjLohuskhE7V_upNWw9J98xLOtiwOSFGpk_WFSLQpauJHCiTj4JRBwcsVgBhyBs2TsZ7eX9spuP" alt="Pistachio Rose cookie" class="w-full h-full object-cover">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Pistachio Rose</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted">Floral crunch</span>
+                </div>
+              </article>
+
+              <!-- Card 4: Red Velvet Cream -->
+              <article data-category="cookies" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 hover:border-outline-copper transition-colors duration-state-change h-full">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-body text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">$5.00</span>
+                  <div class="flex items-center gap-2">
+                    <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">105g</span>
+                    <div class="relative group/tip">
+                      <button type="button" aria-label="Red Velvet Cream ingredients" class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-outline-copper text-on-surface-muted hover:text-primary font-body text-label-sm">i</button>
+                      <div role="tooltip" class="hidden group-hover/tip:block group-focus-within/tip:block absolute right-0 top-7 z-30 w-48 rounded-md bg-surface-soft/95 backdrop-blur-md border border-outline-copper p-3 text-on-surface font-body text-body-sm">
+                        Heritage red cocoa dough, whipped mascarpone cream core, Madagascar vanilla.
+                      </div>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="aspect-square w-full overflow-hidden rounded-md bg-surface-soft product-shadow">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrABDb-XHWyll98YcpW_inc-rP7_goi89is1L2Cxhfw_nP1GCeDBRDnqqlqkrmd5U79uKSm-SIfmtiozwU4Ams-Aa_ZL0ajajoAGY0tt6agkZZB8xbnBUfK6klrhadziRyIf3rCW1_ASJ4P0MMjRl6SrJ42-sR1tWU9553dFUA9jzdqiM2dTmNvmlcSwCLlsB4dbzpX1liKxvZtByEXUGHa4gdX1Bvm7ZB2vOs0jQzZ04fSL3qROZyma_-0" alt="Red Velvet Cream cookie" class="w-full h-full object-cover">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Red Velvet Cream</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted">Mascarpone core</span>
+                </div>
+              </article>
+
+              <!-- Card 5: Fudgy Brownie -->
+              <article data-category="desserts" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 hover:border-outline-copper transition-colors duration-state-change h-full">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-body text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">$4.75</span>
+                  <div class="flex items-center gap-2">
+                    <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">120g</span>
+                    <div class="relative group/tip">
+                      <button type="button" aria-label="Fudgy Brownie ingredients" class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-outline-copper text-on-surface-muted hover:text-primary font-body text-label-sm">i</button>
+                      <div role="tooltip" class="hidden group-hover/tip:block group-focus-within/tip:block absolute right-0 top-7 z-30 w-48 rounded-md bg-surface-soft/95 backdrop-blur-md border border-outline-copper p-3 text-on-surface font-body text-body-sm">
+                        Single-origin 72% dark couverture, espresso reduction, pasture-raised eggs.
+                      </div>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="aspect-square w-full overflow-hidden rounded-md bg-surface-soft product-shadow">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5t5UUPBXb2FON8GImpRhlquGDa0eOZ5T3hAzOf7XIHv6ru3kz_sgfRfzN3euhdsoRBF8-3p-m5rXkujdX7z8Uk3xcEkM7XM5DPIhEtVdSex1gmxXt8NgrLyPOUslSF8kWLvcgZeEo2FqogXk3c4MiqO0WU5vS3zxFb3NTLknlhJm9QIMgQcL7CwavNe7P1MgjC7wXPIxfTsZBeviIr-Nydveg9sUn7MRqS3tt2MXaceVpIIrC5zLA6wv1rQ" alt="Fudgy Brownie square" class="w-full h-full object-cover">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Fudgy Brownie</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted">Crackle top</span>
+                </div>
+              </article>
+
+              <!-- Card 6: Salted Caramel Tart -->
+              <article data-category="desserts" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 hover:border-outline-copper transition-colors duration-state-change h-full">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="absolute -top-3 -left-3 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full border border-primary bg-surface text-primary font-body text-label-sm uppercase">
+                  <span data-design-text-token="label-sm">New</span>
+                </span>
+
+                <header class="flex items-center justify-between gap-2 pl-4">
+                  <span class="font-body text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">$6.50</span>
+                  <div class="flex items-center gap-2">
+                    <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">115g</span>
+                    <div class="relative group/tip">
+                      <button type="button" aria-label="Salted Caramel Tart ingredients" class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-outline-copper text-on-surface-muted hover:text-primary font-body text-label-sm">i</button>
+                      <div role="tooltip" class="hidden group-hover/tip:block group-focus-within/tip:block absolute right-0 top-7 z-30 w-48 rounded-md bg-surface-soft/95 backdrop-blur-md border border-outline-copper p-3 text-on-surface font-body text-body-sm">
+                        Dark chocolate pate sucree, copper-pot salted caramel, dark ganache glaze.
+                      </div>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="aspect-square w-full overflow-hidden rounded-md bg-surface-soft product-shadow">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0YnGyGjkLpRWJkpFcU4ZUMZyIcBfEx-qZmDrEZu6gyKZMuAAsEJGnNIdH5xjFIWYPQhlfDJqkFeuWfTIUBtaYDR7PJGs1H2eKKtd7qb1WnYn9TDwkd8J9VwNsmYq92-5LZzRn2ZPGatPaoHwHw0N2_85cyZauAKb1_i6t-6ZqdpfWYr1Sj5gZBNkyITYO2t0QThPUVIALvTZKH8lT-ppu5nGM48xZfrtuG_UtAmMyvD1nEJZ1uTtzixYsnYtJsu6URko" alt="Salted Caramel Tart" class="w-full h-full object-cover">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Salted Caramel Tart</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted">Copper-pot caramel</span>
+                </div>
+              </article>
+
+              <!-- Card 7: Cookie Sandwich -->
+              <article data-category="desserts" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 hover:border-outline-copper transition-colors duration-state-change h-full">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-body text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">$5.75</span>
+                  <div class="flex items-center gap-2">
+                    <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">130g</span>
+                    <div class="relative group/tip">
+                      <button type="button" aria-label="Cookie Sandwich ingredients" class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-outline-copper text-on-surface-muted hover:text-primary font-body text-label-sm">i</button>
+                      <div role="tooltip" class="hidden group-hover/tip:block group-focus-within/tip:block absolute right-0 top-7 z-30 w-48 rounded-md bg-surface-soft/95 backdrop-blur-md border border-outline-copper p-3 text-on-surface font-body text-body-sm">
+                        Two crisp cocoa sablé cookies, Tahitian vanilla bean buttercream filling.
+                      </div>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="aspect-square w-full overflow-hidden rounded-md bg-surface-soft product-shadow">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlSr73tWWeuBRad3oxhtBSBt2xVhGqvpEWC6OeS1v0QR2R8ND6TiVv-nB4Fqx9hmgFA5eyAJp08wxIFEb7soTnWBBzgbGNyADrVP73Qo2YVNHsAybCU7rmz8UYohhkM5-N3Cpsq_fLMx8w3Mcu_7MK6sUKaSp2PuFMLcEz92hJlm7D2j2UzI6QPnexkAGIgFPYf9DRXXoeu5JniqIPiH8Ie8iwYw_aJraEf7Pvyda0eRUXPCUlbjEHA85qOgi5" alt="Cookie Sandwich with vanilla cream" class="w-full h-full object-cover">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Cookie Sandwich</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted">Vanilla bean cream</span>
+                </div>
+              </article>
+
+              <!-- Card 8: Hazelnut Blondie -->
+              <article data-category="desserts" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 hover:border-outline-copper transition-colors duration-state-change h-full">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-body text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">$4.50</span>
+                  <div class="flex items-center gap-2">
+                    <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">100g</span>
+                    <div class="relative group/tip">
+                      <button type="button" aria-label="Hazelnut Blondie ingredients" class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-outline-copper text-on-surface-muted hover:text-primary font-body text-label-sm">i</button>
+                      <div role="tooltip" class="hidden group-hover/tip:block group-focus-within/tip:block absolute right-0 top-7 z-30 w-48 rounded-md bg-surface-soft/95 backdrop-blur-md border border-outline-copper p-3 text-on-surface font-body text-body-sm">
+                        Piedmont roasted hazelnuts, browned butter, caramelized white chocolate.
+                      </div>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="aspect-square w-full overflow-hidden rounded-md bg-surface-soft product-shadow">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAOE6duzsTc8qpSudaLoE2aRxPeiZXmAJFZamQ8PWOoUZP-uddu5hFhVBKNyVo-D4hYnaciYGTsVEAEU9Azz527TU8lRTKoj-yKpWeBXtpnelk4uPLl71KfNRlJWsN-xqs0uhxvb0c8kAfaRpzDVCqDmkeYp_xBMEmET_9Fc6qzLRfntt5yQ_6sgTsSvgaTmF34Czyiak-3SCdjloUx7GBJStk0tzJbSvMM_D3w_AAht1fP5ixC_dBczOPsMFFMaw" alt="Hazelnut Blondie square" class="w-full h-full object-cover">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Hazelnut Blondie</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted">Piedmont hazelnut</span>
+                </div>
+              </article>
+
+              <!-- Card 9: The Midnight Box (Gift Boxes Category) -->
+              <article data-category="boxes" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 hover:border-outline-copper transition-colors duration-state-change h-full">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="absolute -top-3 -left-3 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full border border-primary bg-surface text-primary font-body text-label-sm uppercase">
+                  <span data-design-text-token="label-sm">Gift</span>
+                </span>
+
+                <header class="flex items-center justify-between gap-2 pl-4">
+                  <span class="font-body text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">$34.00</span>
+                  <div class="flex items-center gap-2">
+                    <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">620g</span>
+                    <div class="relative group/tip">
+                      <button type="button" aria-label="The Midnight Box details" class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-outline-copper text-on-surface-muted hover:text-primary font-body text-label-sm">i</button>
+                      <div role="tooltip" class="hidden group-hover/tip:block group-focus-within/tip:block absolute right-0 top-7 z-30 w-48 rounded-md bg-surface-soft/95 backdrop-blur-md border border-outline-copper p-3 text-on-surface font-body text-body-sm">
+                        Assortment of 6 warm signature cookies &amp; desserts wrapped in charcoal linen paper with copper ribbon.
+                      </div>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="aspect-square w-full overflow-hidden rounded-md bg-surface-soft product-shadow">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrArH_WasRYznhvU5jOVjH3-Y939Na0JyeE5WdHy7R0O1CuLSZZecRXvhBihBNYyNfSLiQKTDZRmtXl2QDb2LExylzfYGOe7C07s9U_8CSJEcBoa0OdA-rqlym0Ux9vrQ2gqoxjjGOHP45sQkdJG81Y79YXVdrtBxIfGUn0CVeaCxJNLTSeT1CK-W_wj7UPD6ZP3PE6OEQWMr47DHUnoJZlKx71DdOCOITQgiKgM6_plCM38cf0S5Af90u0" alt="The Midnight Box luxury gift assortment" class="w-full h-full object-cover">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">The Midnight Box</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted">Six warm bakes · Copper ribbon</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <div class="mt-14 flex justify-center">
+            <a href="#visit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-8 py-3 font-body text-label-lg hover:bg-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">View All</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. BEHIND THE OVEN -->
+      <section id="story" class="bg-surface-soft border-b border-outline">
+        <div class="w-full max-w-[1680px] mx-auto grid grid-cols-12 items-stretch">
+          <div class="col-span-12 lg:col-span-6 relative min-h-[520px]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAh7AAEUKu88vyWg4k9hflue0dFjsldKoveNP6r6V-XqWc0mf86IWkq06BEwYHAUJKdRTEznOH5qfR67nD-kbMXy7mUzc7KPgbtIgGaIBUEkp34WoMmIiYnpBe5ZPG6QBQJVZwm2b5qlpc0vHyxF293L4GGnSCoWCZ0-tddtygeMf_YmmdsS1Agmm1ksTeICTAo-7Jdi2IlM7YnFSf04eHeIWzMu76mAcmt30F05Iar8vUk5RaO3zXQLGOs" alt="Baker hands pressing dark chocolate chunks into cookie dough under warm light" class="w-full h-full object-cover">
+          </div>
+          <div class="col-span-12 lg:col-span-6 px-5 sm:px-8 lg:px-14 py-section-lg flex flex-col justify-center gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="font-body text-label-sm text-primary uppercase">Behind the Oven</span>
+              <h2 class="font-headline text-headline-lg text-on-surface uppercase">Twelve Years of Night Shifts</h2>
+              <p class="font-headline text-headline-sm text-on-surface-muted text-pretty leading-relaxed">
+                We start browning butter before dawn and never bake a tray twice the same way. Every batch is folded by hand, rested forty-eight hours in cold cedar drawers, and pulled when the edges crackle and the center still glows.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-lg pt-6 border-t border-outline">
+              <div>
+                <p class="font-headline text-headline-lg text-primary tabular-nums">12</p>
+                <p class="font-body text-body-sm text-on-surface-muted uppercase">Years baking</p>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-primary tabular-nums">40,000</p>
+                <p class="font-body text-body-sm text-on-surface-muted uppercase">Cookies a month</p>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-primary tabular-nums">9,000</p>
+                <p class="font-body text-body-sm text-on-surface-muted uppercase">Regulars</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. THE CRAFT -->
+      <section id="craft" class="py-section-lg bg-surface border-b border-outline">
+        <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div class="text-center mb-16">
+            <span class="font-body text-label-sm text-primary uppercase">Four Quiet Rituals</span>
+            <h2 class="font-headline text-headline-lg text-on-surface uppercase mt-2">The Craft</h2>
+          </div>
+
+          <div class="relative">
+            <div class="hidden lg:block absolute top-28 left-16 right-16 h-px bg-outline-copper z-0"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl relative z-10">
+              <div class="flex flex-col items-center text-center gap-gutter-md">
+                <div class="w-52 h-52 rounded-lg overflow-hidden border border-outline-copper bg-surface-card p-1.5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJbB8Jmygq6ojs4jgOAehefnpXd4Y4px3dk-C6Y0yfSX4i7j9eiSkB1hvr5FKhiM8cG_9hQnDGv1VRnrp7uSZgYxG1s7Xaiv5tEJJaaO-Egx1BR76HHnlsjSlKSP8Bv4cu1fZdDORLMC-5Ko9Am6IQDFQVCYVKt7VVc_nnY5z-2FSBAckgbII9I4UAj3s4juMQKDpjSDnkVqiSHKKcixad8PJ0Yl3bkjVeKmpLxzRnfOdMIOaP47Dn0WU" alt="Hand-chopped 70% dark chocolate chunks" class="w-full h-full object-cover rounded-md">
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Real dark chocolate</h3>
+                <p class="font-body text-body-md text-on-surface-muted max-w-xs">Hand-chopped single-origin couverture for irregular molten pockets.</p>
+              </div>
+
+              <div class="flex flex-col items-center text-center gap-gutter-md">
+                <div class="w-52 h-52 rounded-lg overflow-hidden border border-outline-copper bg-surface-card p-1.5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-_MoeZIGmRfHp3I0jg56MOj6xO6Us-FkyPK0TrYikLEUXKsrahM9_99tC9jpkrp2PMEu3Q32QaEsfxGKYg7H19FHFMGaSWod7hHU1x8Vdlz6XNrc8qNeg5FZ70MRebVB05kx1RbCSsLOQYMrjHUyJMZJOkZffdTgUMvpeN4gsdOU6uwful-x769pnO7MXVg-870m8YFNgRPa4he8FxPmhXzZLTKHbJEr1BRRJhVDlx87EV1y3wVkT29_hxi0" alt="Foaming brown butter in a pan" class="w-full h-full object-cover rounded-md">
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Brown butter</h3>
+                <p class="font-body text-body-md text-on-surface-muted max-w-xs">Simmered slowly in copper pans until the milk solids turn toasted hazelnut.</p>
+              </div>
+
+              <div class="flex flex-col items-center text-center gap-gutter-md">
+                <div class="w-52 h-52 rounded-lg overflow-hidden border border-outline-copper bg-surface-card p-1.5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5Jn3HOZbQpKhhR1xUYveDI19OQm06fQLjdkYfCVvK5iVbHQKozdLtVUZc2XNv_z6sOXEtj2bVda_4_WIscwLme2w3UtQgcw0U54szpi2mKebEBnD0DpQnNAEzkU4oyPW7qPJfud9BGj_nZZBkE-tCHJN3Qs9Kvpl85IHQ2SlUu169CjRTHyHlvf02ksWyuzXPCrUuRJ-ZVc92cpxAd2Q1tFTOHnh4y-dpJlGOQ8a9ZRtF0ecS0Be-lguh" alt="Chilled cookie dough balls on a tray" class="w-full h-full object-cover rounded-md">
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Small batches</h3>
+                <p class="font-body text-body-md text-on-surface-muted max-w-xs">Portioned by hand and cold-fermented two full days for deep caramel notes.</p>
+              </div>
+
+              <div class="flex flex-col items-center text-center gap-gutter-md">
+                <div class="w-52 h-52 rounded-lg overflow-hidden border border-outline-copper bg-surface-card p-1.5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJM7X7bvYOZPJDOmpktj5X9-LXWPduUsp8AgiEX4tP2UP_bAelzDnzRqCnfrXlK2KoNSOWdCJqeL8f_7A55j3V-hWLprfoFsSRfZ66niZeAA8U3N0_dLETSu9xayTLGWfLCkKuZbWHBH5T_Xf8W2AvpWjiNgldSZJUhL3M2C2kxYkB_fjK7vqsT2y0hySZ45uWDH1LWXk1kryI81AxlInHcx64sz8REf1GSytWPu3PyR3DjmkO5jY2LNix" alt="Freshly baked cookies cooling on a rack" class="w-full h-full object-cover rounded-md">
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Baked to order</h3>
+                <p class="font-body text-body-md text-on-surface-muted max-w-xs">Hourly deck-oven drops so every box leaves our counter still warm.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. GIFT BOXES -->
+      <section id="gifts" class="py-section-lg bg-surface-soft border-b border-outline">
+        <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div class="relative rounded-xl overflow-hidden border border-outline-copper bg-surface-card grid grid-cols-12 items-center">
+            <div class="col-span-12 lg:col-span-7 h-[420px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrArH_WasRYznhvU5jOVjH3-Y939Na0JyeE5WdHy7R0O1CuLSZZecRXvhBihBNYyNfSLiQKTDZRmtXl2QDb2LExylzfYGOe7C07s9U_8CSJEcBoa0OdA-rqlym0Ux9vrQ2gqoxjjGOHP45sQkdJG81Y79YXVdrtBxIfGUn0CVeaCxJNLTSeT1CK-W_wj7UPD6ZP3PE6OEQWMr47DHUnoJZlKx71DdOCOITQgiKgM6_plCM38cf0S5Af90u0" alt="Luxury black cookie box tied with copper ribbon opened on dark slate" class="w-full h-full object-cover">
+            </div>
+            <div class="col-span-12 lg:col-span-5 p-10 flex flex-col items-start gap-gutter-md">
+              <span class="font-body text-label-sm text-primary uppercase">Curated Assortments</span>
+              <h2 class="font-headline text-headline-lg text-on-surface uppercase">The Midnight Box</h2>
+              <p class="font-body text-body-lg text-on-surface-muted">
+                Six or twelve warm bakes nestled in charcoal linen paper and finished with our signature copper ribbon.
+              </p>
+              <div class="flex items-center gap-2 font-body text-label-md text-primary uppercase">
+                <span class="material-symbols-outlined text-body-lg">storefront</span>
+                <span>Pick up in store</span>
+              </div>
+              <a href="#visit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-2 inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-7 py-3 font-body text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Reserve for Pickup</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. TESTIMONIALS -->
+      <section class="py-section-lg bg-surface border-b border-outline">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center flex flex-col items-center gap-gutter-lg">
+          <div class="flex items-center gap-1.5 text-primary" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+          </div>
+
+          <blockquote class="font-headline text-headline-md text-on-surface italic text-pretty leading-relaxed">
+            “Walking past Bleecker Street at dusk and catching the scent of toasted brown butter is dangerous. The Double Chocolate cookie is still molten inside ten minutes after you leave the counter.”
+          </blockquote>
+
+          <div class="flex items-center gap-4 pt-2">
+            <div class="flex -space-x-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXACuR3pddyWtYWLpY9UuAY9fhtmX6TOybN09OA4QPdM4spAS95MTgCllhpj1Vgbo3iqk8iOc8ih7E-EOvM9wXZS5ohBJOR79L8ZiYeEFR4BoohE7V1BRdK9VQHnRl34xBYn_MeGHCwDRvEHet0AzgHaJAYklkZI-x2vL667osb0Epg7fQkt_wmD_-33wzvJjAYYRNa5XbYGinftRP4Pj1rky2OzPT8noMfSCZS2WrlIEuRB4EFtU" alt="Claire M." class="w-10 h-10 rounded-full object-cover border border-outline-copper">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAz_N-kT8vQ2if2OOqwG8C4dR8AGVboTBG5DEWDg8-pIUigQlay0trjIaT3ONKBrMwc-HoBBlJWoLB-7KLgKUjTgUbcNQzqQfuxYyL8x6z08cniFPd1zhffjoYS-6pZUPBUXe_L1zrxQ_KzJSo3YuuDbux5WfrLwB026jlzfus71GKJPtdWnfsP-bvR5Qz_ajPJ4R6q9Gnph76t-k0HwpK3LYYiQoCr6JziowwaCJFqOoW4tcTpJe6M" alt="Marcus V." class="w-10 h-10 rounded-full object-cover border border-outline-copper">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwChU6LSYeK95R9YICV3XOXvlRlxIqrG6bs5n8sCe_8I8oCrUD0lQhcNB2C-WEJQTa2IwWfbODtv7Aq5ieEKRcv_GVyFi-1O847PFtltjyl5QI3cMHwnSQnm0GooPyS4cUg6-MmB3hcBnv5fuNWpJ0ogr-Usq6SIIxjXz4hE4UILxnghFqjCp4InbvfO5zjz1vFINfwhLJAQeHVTZIbmosxTXmDxjVBjU0BJEE79KL0d0RNXfCog" alt="Elena R." class="w-10 h-10 rounded-full object-cover border border-outline-copper">
+            </div>
+            <div class="text-left">
+              <p class="font-body text-label-md text-on-surface">Claire Mercer</p>
+              <p class="font-body text-body-sm text-on-surface-muted">West Village Regular</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. VISIT US -->
+      <section id="visit" class="py-section-lg bg-surface-soft border-b border-outline">
+        <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-lg mb-12">
+            <div>
+              <span class="font-body text-label-sm text-primary uppercase">The Patisserie</span>
+              <h2 class="font-headline text-headline-lg text-on-surface uppercase mt-2">Visit Us Tonight</h2>
+            </div>
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-outline-copper bg-surface px-4 py-2">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Open now" class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+              <span class="font-body text-label-md text-on-surface uppercase">Open now · Baking until 10pm</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xl items-stretch">
+            <div class="col-span-12 lg:col-span-7 rounded-xl overflow-hidden border border-outline-copper bg-surface min-h-[520px] relative">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbO4UlQS0OyqT_1VW-AOxpvvvFXvfmzJy4L7dTpoivz_7OGXCBqCu69LODA63MaY6O47lTyz15NWbGhAgmo0roAnWXo7PS9LzEQRNy2cuscCLUdmoJmxLwNTHX9ir5zBbdypzHZ5QPdD9JFrM4QUx4r1ft2NmCvy_XnLX2Ae2jlYD9ZCmCwI8uzOMw7JiT_emXkaKn-yLllhe6P4X6dGjljyYtr-M295DsniHZ_GximV1R6VtrrLmTEhU" alt="Bite &amp; Batter patisserie storefront at dusk with warm glowing amber window" class="w-full h-full object-cover">
+              <div class="absolute bottom-6 left-6 right-6 rounded-lg bg-surface/90 backdrop-blur-md border border-outline-copper p-5 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-body text-label-sm text-primary uppercase">West Village Flagship</p>
+                  <p class="font-headline text-title-md text-on-surface">214 Bleecker Street, New York, NY 10012</p>
+                </div>
+                <span class="material-symbols-outlined text-primary text-headline-md">store</span>
+              </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-5 flex flex-col justify-between gap-gutter-lg">
+              <div class="relative rounded-xl overflow-hidden border border-outline bg-surface p-6 h-56 flex flex-col justify-between">
+                <svg class="absolute inset-0 w-full h-full opacity-25" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M0 55H400M0 120H400M0 175H400M85 0V220M195 0V220M310 0V220" stroke="#8A5A32" stroke-width="1"></path>
+                  <path d="M30 220L240 0" stroke="#D9893B" stroke-width="1.5" stroke-dasharray="4 4"></path>
+                </svg>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="font-body text-label-sm text-on-surface-muted uppercase">Bleecker &amp; Carmine</span>
+                  <span class="font-body text-body-sm text-primary tabular-nums">40.7295° N, 74.0029° W</span>
+                </div>
+                <div class="relative z-10 self-center flex flex-col items-center">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary">
+                    <span class="material-symbols-outlined text-body-lg">location_on</span>
+                  </span>
+                </div>
+                <div class="relative z-10">
+                  <span class="font-body text-body-sm text-on-surface-muted">2 min walk from Christopher St Station</span>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-outline bg-surface-card p-6 flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-headline-sm text-on-surface">Opening Hours</h3>
+                <table class="w-full font-body text-body-md tabular-nums">
+                  <tbody class="divide-y divide-outline">
+                    <tr>
+                      <td class="py-2.5 text-on-surface-muted">Tuesday – Thursday</td>
+                      <td class="py-2.5 text-right text-on-surface">11:00 AM – 9:00 PM</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 text-on-surface-muted">Friday – Saturday</td>
+                      <td class="py-2.5 text-right text-primary">11:00 AM – 11:00 PM</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 text-on-surface-muted">Sunday</td>
+                      <td class="py-2.5 text-right text-on-surface">12:00 PM – 8:00 PM</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 text-on-surface-muted">Monday</td>
+                      <td class="py-2.5 text-right text-on-surface-muted">Closed (Resting dough)</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="grid grid-cols-2 gap-gutter-md pt-3">
+                  <a href="https://maps.google.com/?q=214+Bleecker+Street+New+York+NY" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-body text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">near_me</span>
+                    <span data-design-text-token="label-lg">Get Directions</span>
+                  </a>
+                  <a href="tel:+12125550194" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full border border-outline-copper text-on-surface px-6 py-3 font-body text-label-lg hover:border-primary hover:text-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">call</span>
+                    <span data-design-text-token="label-lg">Call Us</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. HEAR ABOUT NEW FLAVORS FIRST (SIMPLE DARK THEME VERSION) -->
+      <section id="newsletter" class="py-20 bg-surface-card border-b border-outline">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center flex flex-col items-center gap-3">
+          <h2 class="font-headline text-headline-lg text-on-surface">
+            Hear about new flavors first
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-muted">
+            One short email when something new comes out of the oven.
+          </p>
+
+          <form id="newsletter-form" class="mt-5 w-full max-w-md flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              placeholder="you@email.com"
+              class="flex-1 rounded-full bg-surface border border-outline focus:border-primary focus:ring-0 px-5 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted/60 transition-colors"
+            >
+            <button
+              type="submit"
+              class="rounded-full bg-primary text-on-primary hover:bg-secondary px-6 py-3 font-body text-label-lg whitespace-nowrap transition-colors duration-state-change"
+            >
+              Keep me posted
+            </button>
+          </form>
+
+          <p id="newsletter-status" class="hidden mt-2 font-body text-body-sm text-primary">
+            You’re on the list — we’ll send one short note when a fresh flavor drops.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-surface pt-section-lg pb-12">
+      <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col gap-gutter-xl">
+        <div class="text-center overflow-hidden py-4">
+          <p class="font-display text-display-lg wordmark-outline uppercase tracking-widest select-none">Bite &amp; Batter</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg pt-8 border-t border-outline font-body text-body-sm text-on-surface-muted items-center">
+          <div class="flex items-center gap-6">
+            <a href="#favourites" class="hover:text-primary transition-colors">Our Bakes</a>
+            <a href="#story" class="hover:text-primary transition-colors">Our Story</a>
+            <a href="#craft" class="hover:text-primary transition-colors">The Craft</a>
+            <a href="#visit" class="hover:text-primary transition-colors">Visit</a>
+          </div>
+          <div class="md:text-center tabular-nums">
+            <span>214 Bleecker St, NYC · Tue–Sun from 11am</span>
+          </div>
+          <div class="flex md:justify-end items-center gap-5">
+            <a href="#visit" class="hover:text-primary transition-colors">Instagram</a>
+            <a href="#visit" class="hover:text-primary transition-colors">TikTok</a>
+            <span class="text-outline-copper">·</span>
+            <span>© 2026 Bite &amp; Batter</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Pure Animated SVG Cookie Biting Intro on #2c261a -> Text behind cookie in 3 lines -> Glides into 1 horizontal line in top bar
+      const introOverlay = document.getElementById('intro-overlay');
+      const introCookieStage = document.getElementById('intro-cookie-stage');
+      const cookieSvg = document.getElementById('animated-cookie-svg');
+      const crumbsLayer = document.getElementById('cookie-crumbs-layer');
+      const captionAnchor = document.getElementById('intro-caption-anchor');
+
+      const bite1 = document.getElementById('bite-group-1');
+      const bite2 = document.getElementById('bite-group-2');
+      const bite3 = document.getElementById('bite-group-3');
+      const bite4 = document.getElementById('bite-group-4');
+
+      const flyBite = document.getElementById('fly-bite');
+      const flyAmp = document.getElementById('fly-amp');
+      const flyBatter = document.getElementById('fly-batter');
+
+      const navBrandTarget = document.getElementById('nav-brand-target');
+      const navWordBite = document.getElementById('nav-word-bite');
+      const navWordAmp = document.getElementById('nav-word-amp');
+      const navWordBatter = document.getElementById('nav-word-batter');
+
+      let activeAnimations = [];
+
+      function triggerChompBounce() {
+        if (!cookieSvg) return;
+        cookieSvg.classList.remove('cookie-chomp');
+        void cookieSvg.offsetWidth;
+        cookieSvg.classList.add('cookie-chomp');
+      }
+
+      function spawnCrumbs(originX, originY, count) {
+        if (!crumbsLayer) return;
+        const colors = ['#E49B4E', '#9A5520', '#2A160E', '#C87A32'];
+        for (let i = 0; i < count; i++) {
+          const crumb = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          const r = 2 + Math.random() * 3.5;
+          crumb.setAttribute('cx', originX);
+          crumb.setAttribute('cy', originY);
+          crumb.setAttribute('r', r.toFixed(1));
+          crumb.setAttribute('fill', colors[i % colors.length]);
+          crumbsLayer.appendChild(crumb);
+
+          const dx = (Math.random() - 0.5) * 90;
+          const dy = 25 + Math.random() * 75;
+          crumb.animate(
+            [
+              { opacity: 1, transform: 'translate(0px, 0px) scale(1)' },
+              { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(0.4)` }
+            ],
+            {
+              duration: 550 + Math.random() * 250,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              fill: 'forwards'
+            }
+          );
+        }
+      }
+
+      function positionThreeLinesBehindCookie() {
+        const anchorRect = captionAnchor.getBoundingClientRect();
+        const isMobile = window.innerWidth < 640;
+        const flySize = isMobile ? 30 : 36;
+
+        [flyBite, flyAmp, flyBatter].forEach((el) => {
+          el.classList.remove('hidden', 'gliding-to-header');
+          el.style.fontSize = `${flySize}px`;
+          el.style.opacity = '0';
+        });
+
+        const biteRect = flyBite.getBoundingClientRect();
+        const ampRect = flyAmp.getBoundingClientRect();
+        const batterRect = flyBatter.getBoundingClientRect();
+
+        const lineStep = isMobile ? 32 : 38;
+        const totalHeight = biteRect.height + lineStep * 2;
+        const centerX = anchorRect.left + anchorRect.width / 2;
+        const startTopY = anchorRect.top + (anchorRect.height - totalHeight) / 2;
+
+        return [
+          {
+            el: flyBite,
+            navEl: navWordBite,
+            flySize,
+            biteWidth: biteRect.width,
+            biteHeight: biteRect.height,
+            startX: centerX - biteRect.width / 2,
+            startY: startTopY
+          },
+          {
+            el: flyAmp,
+            navEl: navWordAmp,
+            flySize,
+            biteWidth: ampRect.width,
+            biteHeight: ampRect.height,
+            startX: centerX - ampRect.width / 2,
+            startY: startTopY + lineStep
+          },
+          {
+            el: flyBatter,
+            navEl: navWordBatter,
+            flySize,
+            biteWidth: batterRect.width,
+            biteHeight: batterRect.height,
+            startX: centerX - batterRect.width / 2,
+            startY: startTopY + lineStep * 2
+          }
+        ];
+      }
+
+      function runCookieBiteIntro() {
+        const parts = positionThreeLinesBehindCookie();
+
+        // Pre-place the 3 lines quietly behind the whole cookie so bites uncover them naturally
+        parts.forEach((p) => {
+          p.el.style.transform = `translate(${p.startX}px, ${p.startY}px) scale(0.96)`;
+        });
+
+        // Bite 1 at 350ms (top right)
+        setTimeout(() => {
+          if (bite1) bite1.setAttribute('opacity', '1');
+          triggerChompBounce();
+          spawnCrumbs(185, 75, 7);
+        }, 350);
+
+        // Bite 2 at 750ms (bottom left)
+        setTimeout(() => {
+          if (bite2) bite2.setAttribute('opacity', '1');
+          triggerChompBounce();
+          spawnCrumbs(72, 182, 7);
+        }, 750);
+
+        // Bite 3 at 1150ms (center chomp — Bite & Batter becomes visible behind the eaten cookie)
+        setTimeout(() => {
+          if (bite3) bite3.setAttribute('opacity', '1');
+          triggerChompBounce();
+          spawnCrumbs(130, 130, 9);
+
+          parts.forEach((p, idx) => {
+            const revealAnim = p.el.animate(
+              [
+                { opacity: 0, transform: `translate(${p.startX}px, ${p.startY}px) scale(0.92)` },
+                { opacity: 1, transform: `translate(${p.startX}px, ${p.startY}px) scale(1)` }
+              ],
+              {
+                duration: 340,
+                delay: idx * 55,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'forwards'
+              }
+            );
+            activeAnimations.push(revealAnim);
+          });
+        }, 1150);
+
+        // Bite 4 at 1580ms (cookie completely eaten, revealing full 3-line Bite & Batter)
+        setTimeout(() => {
+          if (bite4) bite4.setAttribute('opacity', '1');
+          triggerChompBounce();
+          spawnCrumbs(130, 130, 10);
+        }, 1580);
+
+        // Step B at 2050ms: Glide the 3 lines smoothly into 1 horizontal line in the header
+        setTimeout(() => {
+          introCookieStage.classList.add('hidden-stage');
+          introOverlay.classList.add('fade-out');
+
+          const navSize = parseFloat(window.getComputedStyle(navBrandTarget).fontSize) || 20;
+          const targetScale = navSize / parts[0].flySize;
+          const refHeight = parts[0].biteHeight;
+
+          parts.forEach((p, idx) => {
+            p.el.classList.add('gliding-to-header');
+            const targetRect = p.navEl.getBoundingClientRect();
+            const horizontalLineY = targetRect.top + (targetRect.height - refHeight * targetScale) / 2;
+            const endX = targetRect.left;
+            const endY = horizontalLineY;
+
+            p.el.style.transformOrigin = 'top left';
+            const glideAnim = p.el.animate(
+              [
+                { opacity: 1, transform: `translate(${p.startX}px, ${p.startY}px) scale(1)` },
+                { opacity: 1, transform: `translate(${endX}px, ${endY}px) scale(${targetScale})` }
+              ],
+              {
+                duration: 820,
+                delay: idx * 45,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'forwards'
+              }
+            );
+            activeAnimations.push(glideAnim);
+          });
+
+          setTimeout(() => {
+            navBrandTarget.classList.remove('opacity-0');
+            activeAnimations.forEach((a) => a.cancel());
+            [flyBite, flyAmp, flyBatter].forEach((el) => {
+              el.classList.add('hidden');
+              el.classList.remove('gliding-to-header');
+              el.style.opacity = '0';
+            });
+          }, 920);
+        }, 2050);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runCookieBiteIntro);
+      } else {
+        runCookieBiteIntro();
+      }
+
+      // 2. Category Filter Tabs
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#favourites article[data-category]');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('text-primary', 'border-primary');
+            b.classList.add('text-on-surface-muted', 'border-transparent');
+          });
+          btn.classList.add('text-primary', 'border-primary');
+          btn.classList.remove('text-on-surface-muted', 'border-transparent');
+          const cat = btn.getAttribute('data-filter');
+          cards.forEach((card) => {
+            if (cat === 'all' || card.getAttribute('data-category') === cat) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 3. YouTube Baking Video Modal ("See how we make it")
+      const openVideoBtn = document.getElementById('open-video-btn');
+      const closeVideoBtn = document.getElementById('close-video-modal');
+      const videoModal = document.getElementById('video-modal');
+      const youtubeIframe = document.getElementById('youtube-iframe');
+      const youtubeEmbedUrl = 'https://www.youtube.com/embed/3vUtRRZG0xY?autoplay=1&rel=0';
+
+      function openModal() {
+        youtubeIframe.src = youtubeEmbedUrl;
+        videoModal.classList.remove('hidden');
+        videoModal.classList.add('flex');
+      }
+
+      function closeModal() {
+        videoModal.classList.add('hidden');
+        videoModal.classList.remove('flex');
+        youtubeIframe.src = '';
+      }
+
+      if (openVideoBtn) openVideoBtn.addEventListener('click', openModal);
+      if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeModal);
+      if (videoModal) {
+        videoModal.addEventListener('click', (e) => {
+          if (e.target === videoModal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && videoModal && !videoModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // 4. Simple Flavor Drop Signup ("Hear about new flavors first")
+      const newsletterForm = document.getElementById('newsletter-form');
+      const newsletterStatus = document.getElementById('newsletter-status');
+      const newsletterEmail = document.getElementById('newsletter-email');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (newsletterEmail && newsletterEmail.value.trim()) {
+            newsletterStatus.classList.remove('hidden');
+            newsletterEmail.value = '';
+          }
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
